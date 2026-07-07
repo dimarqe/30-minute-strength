@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "program": "descending-ladder",
+  "notes": "Descending ladder calibrated off a chin-up max test. Top rung = base B; each rung subtracts 1 chin-up and every exercise scales by its multiplier. Short rest between exercises, long rest between rungs. The builder caps the top rung so the whole ladder fits 30 minutes (rest included).",
+  "rests": {
+    "shortSeconds": 20,
+    "longSeconds": 75
+  },
+  "progression": {
+    "successesToBump": 2,
+    "failuresToDrop": 2,
+    "autoBumpDays": 14,
+    "minBase": 1,
+    "maxBase": 30
+  },
+  "exercises": [
+    {
+      "id": "chinup",
+      "name": "Chin-Ups",
+      "multiplier": 1,
+      "secondsPerRep": 4,
+      "requiredEquipment": ["pullup_anchor"],
+      "muscle": "Back / Biceps",
+      "cues": "Underhand grip, dead hang to chin over the bar, control the way down. Full range every rep.",
+      "assistedName": "Assisted Chin-Ups",
+      "assistedCues": "Loop a band over the bar for your knee/foot, or jump up and lower slowly. Same full range — the assist just takes some bodyweight."
+    },
+    {
+      "id": "pushup",
+      "name": "Push-Ups",
+      "multiplier": 2,
+      "secondsPerRep": 4,
+      "requiredEquipment": [],
+      "muscle": "Chest / Triceps / Shoulders",
+      "cues": "Body rigid head-to-heels, chest to the floor, elbows ~45°, press up strong. Drop to knee push-ups mid-set if form breaks."
+    },
+    {
+      "id": "squat",
+      "name": "Squats",
+      "multiplier": 3,
+      "secondsPerRep": 4,
+      "requiredEquipment": [],
+      "muscle": "Quads / Glutes",
+      "cues": "Feet shoulder-width, sit to full depth, knees over toes, chest up, drive through mid-foot."
+    },
+    {
+      "id": "crunch",
+      "name": "Crunches",
+      "multiplier": 2,
+      "secondsPerRep": 4,
+      "requiredEquipment": [],
+      "muscle": "Abs",
+      "cues": "Lower back stays on the floor, curl the ribs toward the hips, exhale up, control down. No neck pulling."
+    },
+    {
+      "id": "burpee",
+      "name": "Burpees",
+      "multiplier": 1,
+      "secondsPerRep": 4,
+      "requiredEquipment": [],
+      "muscle": "Full body / Conditioning",
+      "cues": "Squat, hands down, kick back, chest to floor, snap the feet in, jump tall. Steady rhythm beats fast-and-sloppy. Finisher of every rung."
+    }
+  ],
+  "equipmentCapabilities": {
+    "pullup_anchor": ["pullup_bar", "rings"],
+    "bands": ["resistance_bands"]
+  },
+  "equipmentCatalog": [
+    { "id": "pullup_bar", "label": "Pull-up bar (doorway bar, monkey bars, sturdy beam)", "mandatory": true, "help": "Chin-ups calibrate your whole ladder, so you need somewhere to hang. A doorway bar, playground monkey bars, or any sturdy overhead beam works." },
+    { "id": "rings", "label": "Gymnastic rings", "mandatory": false, "help": "Also works as your chin-up anchor." },
+    { "id": "resistance_bands", "label": "Resistance band(s)", "mandatory": false, "help": "For assisted chin-ups if you can't do a full one yet." }
+  ],
+  "warmup": {
+    "optional": true,
+    "items": [
+      { "name": "Arm Circles + Shoulder Rolls", "prescription": "30s", "note": "Loosen shoulders before hanging." },
+      { "name": "Squat Sky Reaches", "prescription": "5-10 reps" },
+      { "name": "Wrist Prep", "prescription": "10+ reps" },
+      { "name": "Deadbugs", "prescription": "30s" },
+      { "name": "Scapular Pulls on the bar", "prescription": "5 reps", "note": "Primes the back for chin-ups." },
+      { "name": "Easy Half-Burpees", "prescription": "5 reps", "note": "Rehearse the movement slow." }
+    ]
+  }
+}
