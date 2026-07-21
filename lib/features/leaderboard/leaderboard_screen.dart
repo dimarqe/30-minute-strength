@@ -85,18 +85,36 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isTop3 = entry.rank <= 3;
     return Container(
-      color: entry.isMe ? theme.colorScheme.primaryContainer.withValues(alpha: 0.4) : null,
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+      decoration: BoxDecoration(
+        color: entry.isMe
+            ? scheme.primary.withValues(alpha: 0.12)
+            : scheme.surfaceContainerHigh.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(16),
+        border: entry.isMe ? Border.all(color: scheme.primary) : null,
+      ),
       child: ListTile(
-        leading: CircleAvatar(child: Text('${entry.rank}')),
-        title: Text(entry.displayName + (entry.isMe ? ' (you)' : '')),
-        subtitle: Text(entry.fitnessLevel),
+        leading: CircleAvatar(
+          backgroundColor:
+              isTop3 ? scheme.primary : scheme.surfaceContainerHighest,
+          child: Text('${entry.rank}',
+              style: theme.textTheme.titleSmall?.copyWith(
+                  color: isTop3 ? scheme.onPrimary : scheme.onSurfaceVariant)),
+        ),
+        title: Text(entry.displayName + (entry.isMe ? '  ·  you' : ''),
+            style: theme.textTheme.titleMedium),
+        subtitle: Text(entry.fitnessLevel.toUpperCase(),
+            style: theme.textTheme.labelSmall?.copyWith(letterSpacing: 1.2)),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.local_fire_department, color: Colors.orange, size: 20),
+            Icon(Icons.local_fire_department, color: scheme.primary, size: 18),
             const SizedBox(width: 4),
-            Text('${entry.currentStreak}', style: theme.textTheme.titleMedium),
+            Text('${entry.currentStreak}',
+                style: theme.textTheme.headlineSmall),
           ],
         ),
       ),

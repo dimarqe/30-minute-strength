@@ -22,9 +22,20 @@ class HistoryScreen extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Expanded(child: _Stat(label: 'Current streak', value: '${data.currentStreak}')),
-              Expanded(child: _Stat(label: 'Longest', value: '${data.profile?.longestStreak ?? 0}')),
-              Expanded(child: _Stat(label: 'Sessions', value: '${data.sessions.length}')),
+              Expanded(
+                  child: _Stat(
+                      label: 'STREAK',
+                      value: '${data.currentStreak}',
+                      highlight: true)),
+              const SizedBox(width: 8),
+              Expanded(
+                  child: _Stat(
+                      label: 'LONGEST',
+                      value: '${data.profile?.longestStreak ?? 0}')),
+              const SizedBox(width: 8),
+              Expanded(
+                  child:
+                      _Stat(label: 'SESSIONS', value: '${data.sessions.length}')),
             ],
           ),
           const SizedBox(height: 16),
@@ -54,18 +65,36 @@ class HistoryScreen extends ConsumerWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value});
+  const _Stat({required this.label, required this.value, this.highlight = false});
   final String label;
   final String value;
+  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      children: [
-        Text(value, style: theme.textTheme.headlineMedium),
-        Text(label, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
-      ],
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      decoration: BoxDecoration(
+        color: highlight ? scheme.primary : scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        children: [
+          Text(value,
+              style: theme.textTheme.displaySmall?.copyWith(
+                  color: highlight ? scheme.onPrimary : scheme.onSurface)),
+          const SizedBox(height: 2),
+          Text(label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelSmall?.copyWith(
+                  letterSpacing: 1.5,
+                  color: highlight
+                      ? scheme.onPrimary.withValues(alpha: 0.7)
+                      : scheme.onSurfaceVariant)),
+        ],
+      ),
     );
   }
 }

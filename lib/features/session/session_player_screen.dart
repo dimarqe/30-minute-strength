@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../../core/theme.dart';
 import '../../data/models/session_plan.dart';
 import '../../services/audio_coach.dart';
 import '../../state/providers.dart';
@@ -129,48 +130,75 @@ class _PlayerBody extends StatelessWidget {
     final theme = Theme.of(context);
     final phase = controller.phase;
     final isRest = phase.kind == PhaseKind.rest;
-    final color = isRest ? theme.colorScheme.tertiary : theme.colorScheme.primary;
+    final accent = isRest ? AppColors.mint : AppColors.lime;
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: IconButton(icon: const Icon(Icons.close), onPressed: onQuit),
+          Row(
+            children: [
+              IconButton(icon: const Icon(Icons.close), onPressed: onQuit),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: controller.overallProgress,
+                    minHeight: 6,
+                    valueColor: const AlwaysStoppedAnimation(AppColors.lime),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+            ],
           ),
-          LinearProgressIndicator(value: controller.overallProgress),
           const Spacer(),
-          Text(isRest ? 'REST' : 'WORK',
-              style: theme.textTheme.labelLarge?.copyWith(color: color, letterSpacing: 2)),
-          const SizedBox(height: 12),
-          Text(phase.title,
-              textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
-          const SizedBox(height: 4),
+          // Phase chip
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: accent, width: 1.2),
+            ),
+            child: Text(isRest ? 'REST' : 'WORK',
+                style: theme.textTheme.labelMedium
+                    ?.copyWith(color: accent, letterSpacing: 4)),
+          ),
+          const SizedBox(height: 18),
+          Text(phase.title.toUpperCase(),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineLarge),
+          const SizedBox(height: 6),
           Text(phase.detail,
+              textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          const SizedBox(height: 32),
+          const SizedBox(height: 36),
           SizedBox(
-            width: 220,
-            height: 220,
+            width: 250,
+            height: 250,
             child: Stack(
               alignment: Alignment.center,
               children: [
                 SizedBox.expand(
                   child: CircularProgressIndicator(
                     value: 1 - controller.phaseProgress,
-                    strokeWidth: 12,
-                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                    valueColor: AlwaysStoppedAnimation(color),
+                    strokeWidth: 10,
+                    strokeCap: StrokeCap.round,
+                    backgroundColor: AppColors.surfaceHighest,
+                    valueColor: AlwaysStoppedAnimation(accent),
                   ),
                 ),
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text('${controller.secondsRemaining}',
-                        style: theme.textTheme.displayLarge),
-                    Text('seconds', style: theme.textTheme.bodySmall),
+                        style: theme.textTheme.displayLarge
+                            ?.copyWith(fontSize: 120, color: accent)),
+                    Text('SECONDS',
+                        style: theme.textTheme.labelSmall
+                            ?.copyWith(letterSpacing: 3)),
                   ],
                 ),
               ],
@@ -178,24 +206,52 @@ class _PlayerBody extends StatelessWidget {
           ),
           const Spacer(),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              IconButton.filledTonal(
-                iconSize: 32,
-                onPressed: controller.togglePause,
-                icon: Icon(controller.paused ? Icons.play_arrow : Icons.pause),
+              _RoundControl(
+                icon: controller.paused ? Icons.play_arrow : Icons.pause,
+                large: true,
+                onTap: controller.togglePause,
               ),
-              IconButton.filledTonal(
-                iconSize: 32,
-                onPressed: controller.skip,
-                icon: const Icon(Icons.skip_next),
-              ),
+              const SizedBox(width: 20),
+              _RoundControl(icon: Icons.skip_next, onTap: controller.skip),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(controller.paused ? 'Paused' : 'Tap pause to take a longer break',
+          const SizedBox(height: 12),
+          Text(
+              controller.paused
+                  ? 'PAUSED'
+                  : 'Tap pause to take a longer break',
               style: theme.textTheme.bodySmall),
         ],
+      ),
+    );
+  }
+}
+
+class _RoundControl extends StatelessWidget {
+  const _RoundControl(
+      {required this.icon, required this.onTap, this.large = false});
+  final IconData icon;
+  final VoidCallback onTap;
+  final bool large;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = large ? 76.0 : 60.0;
+    return Material(
+      color: large ? AppColors.lime : AppColors.surfaceHighest,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: size,
+          height: size,
+          child: Icon(icon,
+              size: large ? 38 : 28,
+              color: large ? AppColors.onLime : AppColors.textPrimary),
+        ),
       ),
     );
   }

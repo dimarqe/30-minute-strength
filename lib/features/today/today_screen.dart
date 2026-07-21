@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme.dart';
 import '../../data/models/profile.dart';
 import '../../data/models/session_plan.dart';
 import '../../data/models/workout_session.dart';
@@ -204,7 +205,7 @@ class _CueRow extends StatelessWidget {
   }
 }
 
-/// Big gradient header: streak, base, estimate, and the week strip.
+/// The signature lime block: base numeral, streak, estimate, week strip.
 class _HeroCard extends StatelessWidget {
   const _HeroCard({required this.data, required this.plan, required this.profile});
   final AppData data;
@@ -214,19 +215,12 @@ class _HeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     return Container(
-      padding: const EdgeInsets.all(20),
+      margin: const EdgeInsets.only(top: 4),
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            scheme.primary.withValues(alpha: 0.85),
-            scheme.tertiary.withValues(alpha: 0.55),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(24),
+        color: AppColors.lime,
+        borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,45 +228,55 @@ class _HeroCard extends StatelessWidget {
           Row(
             children: [
               Text('BASE',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                      color: Colors.white70, letterSpacing: 2)),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.onLime.withValues(alpha: 0.65),
+                      letterSpacing: 2.5)),
               const Spacer(),
-              const Icon(Icons.local_fire_department,
-                  color: Colors.white, size: 20),
-              const SizedBox(width: 4),
-              Text('${data.currentStreak} day streak',
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: Colors.white)),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppColors.onLime,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(children: [
+                  const Icon(Icons.local_fire_department,
+                      color: AppColors.lime, size: 16),
+                  const SizedBox(width: 5),
+                  Text('${data.currentStreak}',
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(color: AppColors.lime)),
+                ]),
+              ),
             ],
           ),
-          const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('${plan.base}',
-                  style: theme.textTheme.displayLarge?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                      height: 1)),
-              const SizedBox(width: 8),
+                  style: theme.textTheme.displayLarge
+                      ?.copyWith(color: AppColors.onLime)),
+              const SizedBox(width: 12),
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: 14),
                 child: Text(
-                    '${plan.assisted ? "assisted " : ""}chin-ups\n'
-                    'ladder opens at ${plan.topRung}',
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.white70)),
+                    '${plan.assisted ? "ASSISTED " : ""}CHIN-UPS\n'
+                    'LADDER OPENS AT ${plan.topRung}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                        color: AppColors.onLime.withValues(alpha: 0.7),
+                        height: 1.5,
+                        letterSpacing: 1.2)),
               ),
               const Spacer(),
               Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Text('~${plan.estimatedMinutes} min',
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(color: Colors.white)),
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text('~${plan.estimatedMinutes} MIN',
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(color: AppColors.onLime)),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           _WeekStrip(data: data, profile: profile),
         ],
       ),
@@ -339,22 +343,24 @@ class _DayDot extends StatelessWidget {
     if (trained) {
       inner = const CircleAvatar(
         radius: 15,
-        backgroundColor: Colors.white,
-        child: Icon(Icons.check, size: 16, color: Color(0xFFB34700)),
+        backgroundColor: AppColors.onLime,
+        child: Icon(Icons.check, size: 16, color: AppColors.lime),
       );
     } else if (rested) {
       inner = CircleAvatar(
         radius: 15,
-        backgroundColor: Colors.white.withValues(alpha: 0.25),
-        child: const Icon(Icons.bedtime, size: 14, color: Colors.white),
+        backgroundColor: AppColors.onLime.withValues(alpha: 0.16),
+        child: const Icon(Icons.bedtime, size: 13, color: AppColors.onLime),
       );
     } else {
       inner = CircleAvatar(
         radius: 15,
-        backgroundColor: Colors.white.withValues(alpha: 0.15),
+        backgroundColor: AppColors.onLime.withValues(alpha: 0.08),
         child: Text(letter,
             style: const TextStyle(
-                color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                color: AppColors.onLime,
+                fontSize: 12,
+                fontWeight: FontWeight.w800)),
       );
     }
 
@@ -363,7 +369,7 @@ class _DayDot extends StatelessWidget {
       decoration: isToday
           ? BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 2),
+              border: Border.all(color: AppColors.onLime, width: 2),
             )
           : null,
       child: inner,
@@ -420,17 +426,16 @@ class _LadderCard extends StatelessWidget {
             for (var i = 0; i < plan.rungs.length; i++)
               Container(
                 margin: const EdgeInsets.only(bottom: 6),
-                padding: const EdgeInsets.symmetric(vertical: 10),
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 decoration: BoxDecoration(
                   color: i == 0
-                      ? scheme.primaryContainer.withValues(alpha: 0.35)
+                      ? AppColors.lime.withValues(alpha: 0.10)
                       : (i.isOdd
                           ? scheme.surfaceContainerHigh.withValues(alpha: 0.5)
                           : Colors.transparent),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                   border: i == 0
-                      ? Border.all(
-                          color: scheme.primary.withValues(alpha: 0.5))
+                      ? Border.all(color: AppColors.lime, width: 1.5)
                       : null,
                 ),
                 child: Row(
@@ -441,15 +446,15 @@ class _LadderCard extends StatelessWidget {
                         child: CircleAvatar(
                           radius: 12,
                           backgroundColor: i == 0
-                              ? scheme.primary
+                              ? AppColors.lime
                               : scheme.surfaceContainerHighest,
                           child: Text(
                             '${i + 1}',
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: i == 0
-                                  ? scheme.onPrimary
+                                  ? AppColors.onLime
                                   : scheme.onSurfaceVariant,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w900,
                             ),
                           ),
                         ),
@@ -460,9 +465,12 @@ class _LadderCard extends StatelessWidget {
                         child: Text(
                           '${plan.rungs[i].repsFor(e)}',
                           textAlign: TextAlign.center,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight:
-                                i == 0 ? FontWeight.w800 : FontWeight.w500,
+                          // Bebas numerals — glanceable mid-workout.
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontSize: 22,
+                            color: i == 0
+                                ? AppColors.lime
+                                : scheme.onSurface,
                           ),
                         ),
                       ),

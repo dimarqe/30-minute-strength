@@ -138,22 +138,33 @@ class _WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Spacer(),
-          Icon(Icons.fitness_center, size: 64, color: theme.colorScheme.primary),
-          const SizedBox(height: 24),
-          Text('Barebones Fitness', style: theme.textTheme.displaySmall),
-          const SizedBox(height: 12),
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              color: scheme.primary,
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Icon(Icons.bolt, size: 44, color: scheme.onPrimary),
+          ),
+          const SizedBox(height: 28),
+          Text('Barebones Fitness',
+              style: theme.textTheme.displayMedium?.copyWith(height: 0.95)),
+          const SizedBox(height: 14),
           Text(
             'One descending ladder. Five exercises — chin-ups, push-ups, squats, '
             'crunches, burpees — all scaled to YOUR chin-up max. Train most days, '
             'rest on the days you choose, and the ladder grows as you do. The '
             'voice coach narrates every rep so you never look at the screen.',
-            style: theme.textTheme.bodyLarge,
+            style: theme.textTheme.bodyLarge
+                ?.copyWith(color: scheme.onSurfaceVariant),
           ),
           const Spacer(),
           FilledButton(onPressed: onStart, child: const Text("Let's go")),
